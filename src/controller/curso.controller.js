@@ -34,19 +34,6 @@ async function findCursoByIdController(request, response) {
     
 }
 
-async function updateCursoController(request, response) {
-    const {id_curso} = request.params;
-    const cursoAtualizado = request.body;
-
-    try{
-        const cursoEditado = await cursoService.updateCursoService(id_curso, cursoAtualizado);
-response.status(200).send(cursoEditado);
-    }catch (error) {
-        response.status(400). send(error.message);
-    }
-    
-}
-
 async function deleteCursoController(request, response) {
     const {id_curso} = request.params;
 
@@ -62,6 +49,5 @@ export default {
     createCursoController,
     findAllCursosController,
     findCursoByIdController,
-    updateCursoController,
     deleteCursoController
 };

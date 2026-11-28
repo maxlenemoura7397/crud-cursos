@@ -67,34 +67,8 @@ function findCursoByIdRepository(id_curso) {
         )
     });
 }
-function updateCursoRepository(id_curso, cursoAtualizado) {
-    return new Promise((resolve, reject) => {
-        const {
-            nome,
-            area, 
-            nivel,
-            modalidade
-        } = cursoAtualizado;
 
-        db.run(
-            `UPDATE curso
-            SET nome = ?, area = ?, nivel = ?, modalidade = ?
-            WHERE id_curso = ?`,
-            [nome, area, nivel, modalidade, id_curso],
-            function (error) {
-                if (error) {
-                    reject(error);
 
-                } else if (this.changes === 0) {
-                    resolve(null);
-                }else {
-                    resolve({ id_curso: Number(id_curso), ... cursoAtualizado});
-
-                }
-            }
-        );
-    });
-}
 
 function deleteCursoRepository(id_curso) {
     return new Promise((resolve, reject) => {
@@ -119,7 +93,6 @@ export default {
     createCursoRepository,
     findAllCursosRepository,
     findCursoByIdRepository,
-    updateCursoRepository,
-    deleteCursoRepository,
+    deleteCursoRepository
 };
 
