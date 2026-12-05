@@ -45,9 +45,24 @@ async function deleteCursoController(request, response) {
     }
 }
 
+async function updateCursoController(request, response) {
+    const {id_curso} = request.params;
+    const cursoAlterado = request.body;
+
+    try {
+        const cursoRetorno = await cursoService.updateCursoService(id_curso, cursoAlterado);
+
+        response.status(200).send(cursoRetorno);
+    } catch(error) {
+        response.status(400).send(error.message);
+    }
+
+}
+
 export default {
     createCursoController,
     findAllCursosController,
     findCursoByIdController,
-    deleteCursoController
+    deleteCursoController,
+    updateCursoController
 };

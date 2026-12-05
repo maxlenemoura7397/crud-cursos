@@ -44,6 +44,17 @@ async function deleteCursoService(id_curso) {
     
 }
 
+async function updateProdutoService(id, cursoAlterado) {
+
+    const cursoRetorno = await produtoRepository.updateProdutoRepository(id, produtoAlterado);
+
+    if (!cursoRetorno) {
+        throw new Error("Erro ao atualizar o curso!");
+    }
+
+    return cursoRetorno;
+}
+
 export default {
 createCursoService,
 findAllCursosService,
