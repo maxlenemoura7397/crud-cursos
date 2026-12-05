@@ -44,9 +44,9 @@ async function deleteCursoService(id_curso) {
     
 }
 
-async function updateProdutoService(id, cursoAlterado) {
+async function updateCursoService(id, cursoAlterado) {
 
-    const cursoRetorno = await produtoRepository.updateProdutoRepository(id, produtoAlterado);
+    const cursoRetorno = await produtoRepository.updateCursoRepository(id, cursoAlterado);
 
     if (!cursoRetorno) {
         throw new Error("Erro ao atualizar o curso!");
