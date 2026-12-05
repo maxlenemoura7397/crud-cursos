@@ -59,6 +59,7 @@ export default {
 createCursoService,
 findAllCursosService,
 findCursoByIdService,
+updateCursoService,
 deleteCursoService
 
 };
